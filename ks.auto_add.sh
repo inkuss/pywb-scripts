@@ -157,6 +157,12 @@ echo "START auto-indexing new cdn harvests in restricted access collection" >> $
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" >> $logfile
 update_collection $data_basedir/cdn-data "*:*/20*/*-cdn.warc.gz" $collection_restricted $archive_lesesaal
 
+# v. lav-data
+echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" >> $logfile
+echo "START auto-indexing new lav archives" >> $logfile
+echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" >> $logfile
+update_collection $data_basedir/lav-data "*:*/20*/*.warc.gz" $collection_restricted $archive_lesesaal
+
 # II. Weltweit-Sammlung
 # II.1. Ggfs. Umbenennung des aktuellen Index, falls dieser schon zu groß ist
 #       Es wird dann automatisch ein neuer Index index.cdxj begonnen.
