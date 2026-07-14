@@ -82,7 +82,7 @@ function update_collection {
       echo "wacz-Datei gefunden. Wird ausgepackt." >> $logfile
       warcpath=${warcfile%/*}
       cd $dataverz/$warcpath
-      unzip $warcbase
+      unzip $warcbase 2>&1 >> $logfile
       rm $warcbase
       mv archive/*-screenshots-*.warc.gz archive/screenshots.warc.gz.bak
       mv archive/*-text-*.warc.gz archive/text.warc.gz.bak

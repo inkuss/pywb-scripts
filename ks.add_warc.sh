@@ -14,11 +14,15 @@ collections=$pywb_basedir/collections
 warcbase=`basename $warcfile`
 actdir=$PWD
 cd $pywb_basedir
-$python_env/bin/wb-manager add --unpack-wacz $coll $warcfile
-if [ -f $collections/$coll/archive/$warcbase ]; then
+if ! $python_env/bin/wb-manager add --unpack-wacz $coll $warcfile 2>&1; then
+  echo "ERROR: Archivdatei $warcbase could not be added to collection $coll!"
+  if [ -f $collections/$coll/archive/$warcbase ]; then
+    rm $collections/$coll/archive/$warcbase
+  fi
+elif [ -f $collections/$coll/archive/$warcbase ]; then
   rm $collections/$coll/archive/$warcbase
+  ln -s $warcfile $collections/$coll/archive/$warcbase
 fi
-ln -s $warcfile $collections/$coll/archive/$warcbase
 cd $actdir
 
 exit 0
